@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Requisitos — Solicitud de Beca Accesible | Conecta Campus</title>
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO — APPLE HIG + WCAG 2.2 AA/AAA + ISO 9241-210
+       Todas las dimensiones clave usan REM para escalar fluidamente hasta 200%
+       sin pérdida de contenido ni desplazamiento horizontal (WCAG 1.4.4 / 1.4.10).
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F5F5F7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F2F4F8;
+      --ink-primary: #1D1D1F;     /* > 16:1 sobre blanco (AAA) */
+      --ink-secondary: #424245;   /* > 9.5:1 sobre blanco (AAA) */
+      --ink-muted: #515154;       /* > 7.5:1 sobre blanco (AAA) */
+      --apple-blue: #005EC4;      /* 6.3:1 con texto blanco (AA+) */
+      --apple-blue-hover: #004494;/* 9.2:1 con texto blanco (AAA) */
+      --apple-blue-soft: #EEF5FF;
+      --apple-indigo: #4338CA;
+      --border-hairline: #D2D2D7;
+      --border-input: #64748B;    /* 4.7:1 sobre blanco (>= 3:1 WCAG 1.4.11) */
+      --error-text: #991B1B;      /* 7.7:1 sobre #FEF2F2 (AAA) */
+      --error-border: #B91C1C;
+      --error-bg: #FEF2F2;
+      --success-text: #166534;    /* 6.8:1 sobre #F0FDF4 (AA+) */
+      --success-border: #166534;
+      --success-bg: #F0FDF4;
+      --warn-text: #92400E;       /* 6.8:1 sobre #FFFBEB (AA+) */
+      --warn-border: #D97706;
+      --warn-bg: #FFFBEB;
+
+      --radius-card: 1.375rem;    /* 22px */
+      --radius-inner: 1rem;       /* 16px */
+      --radius-input: 0.75rem;    /* 12px */
+      --radius-pill: 9999px;
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-dock: 0 8px 32px rgba(0, 94, 196, 0.10), 0 2px 6px rgba(0, 0, 0, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px; /* Escalable dinámicamente: 16px (100%), 20px (125%), 24px (150%), 32px (200%) */
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Enlace "Saltar al contenido principal" (WCAG 2.4.1) */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      z-index: 1000;
+      background: var(--apple-blue);
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0, 94, 196, 0.3);
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Indicador de foco visible de alto contraste (WCAG 2.4.7) */
+    :focus-visible {
+      outline: 3px solid var(--apple-blue);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px rgba(0, 94, 196, 0.22);
+    }
+
+    /* Utilidad solo para lectores de pantalla */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       CABECERA SUPERIOR MINIMALISTA (NO STICKY — WCAG 2.4.11)
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0.875rem 1.25rem;
+    }
+
+    .top-header-inner {
+      max-width: 52.5rem; /* 840px */
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.875rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+    .brand-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    /* Navegación de pasos */
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem;
+      list-style: none;
+      margin: 0;
+      padding: 0.25rem;
+      background: var(--bg-canvas);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .step-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.5rem 0.875rem;
+      min-height: 2.75rem; /* 44px */
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .step-btn:hover:not([aria-current="step"]) {
+      background: rgba(0, 94, 196, 0.08);
+      color: var(--ink-primary);
+    }
+
+    .step-btn[aria-current="step"] {
+      background: var(--apple-blue);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 94, 196, 0.25);
+    }
+
+    .step-btn.completed {
+      color: var(--success-text);
+    }
+
+    /* Botones generales estilo Apple */
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.25;
+      min-height: 2.75rem; /* 44px */
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .btn:active:not([aria-disabled="true"]) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--apple-blue);
+      color: #FFFFFF;
+      border: 2px solid var(--apple-blue);
+      min-height: 3rem; /* 48px */
+      padding: 0.75rem 1.5rem;
+      box-shadow: 0 2px 10px rgba(0, 94, 196, 0.22);
+    }
+    .btn-primary:hover {
+      background: var(--apple-blue-hover);
+      border-color: var(--apple-blue-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-input);
+    }
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--ink-primary);
+    }
+
+    .btn-soft {
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      border: 1.5px solid rgba(0, 94, 196, 0.25);
+    }
+    .btn-soft:hover {
+      background: #DCEBFF;
+      border-color: var(--apple-blue);
+    }
+
+    .btn-danger-outline {
+      background: var(--bg-card);
+      color: var(--error-text);
+      border: 1.5px solid var(--error-border);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-bg);
+    }
+
+    .btn-warn-outline {
+      background: var(--bg-card);
+      color: var(--warn-text);
+      border: 1.5px solid var(--warn-border);
+    }
+    .btn-warn-outline:hover {
+      background: #FEF3C7;
+    }
+
+    .btn[aria-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL
+       ========================================================================== */
+    .page-wrapper {
+      max-width: 52.5rem; /* 840px */
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ==========================================================================
+       DOCK DE ACCESIBILIDAD RÁPIDA (PRIMER PUNTO FOCAL — ESTILO CONTROL CENTER)
+       ========================================================================== */
+    .a11y-dock {
+      background: var(--bg-card);
+      border: 2px solid var(--apple-blue);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-dock);
+      padding: 1.25rem;
+    }
+
+    .dock-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .dock-eyebrow {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--apple-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .dock-hint {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .dock-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    /* Al ampliar a 150%-200% o en pantallas estrechas, apila limpiamente en 1 columna */
+    @media (max-width: 48rem) {
+      .dock-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    html[data-zoom="150"] .dock-grid,
+    html[data-zoom="200"] .dock-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dock-module {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      padding: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      justify-content: space-between;
+    }
+
+    /* Módulo Izquierdo: Micrófono Inmersivo */
+    .voice-visual-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0.5rem 0;
+    }
+
+    .mic-orb-wrap {
+      position: relative;
+      width: 4.5rem;
+      height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mic-halo {
+      position: absolute;
+      inset: -0.375rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 94, 196, 0.24) 0%, rgba(67, 56, 202, 0.06) 65%, transparent 72%);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .mic-orb {
+      position: relative;
+      width: 3.75rem;
+      height: 3.75rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #007AFF 0%, #005EC4 50%, #4338CA 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 94, 196, 0.35);
+      z-index: 1;
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      height: 2.25rem;
+    }
+
+    .wave-bar {
+      width: 0.25rem;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #005EC4, #4338CA);
+      height: 0.625rem;
+      opacity: 0.55;
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+    .wave-bar:nth-child(2) { height: 1.25rem; }
+    .wave-bar:nth-child(3) { height: 1.75rem; }
+    .wave-bar:nth-child(4) { height: 1rem; }
+
+    /* Estado activo escuchando */
+    .voice-module.is-listening .mic-halo {
+      animation: haloPulse 1.6s ease-in-out infinite;
+    }
+    .voice-module.is-listening .wave-bar {
+      opacity: 1;
+      animation: waveBounce 0.9s ease-in-out infinite alternate;
+    }
+    .voice-module.is-listening .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .voice-module.is-listening .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .voice-module.is-listening .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.22); opacity: 0.35; }
+    }
+    @keyframes waveBounce {
+      0% { height: 0.5rem; }
+      100% { height: 2.125rem; }
+    }
+
+    .module-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .module-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .module-sub {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      margin: 0.125rem 0 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .status-pill.active {
+      background: var(--apple-blue);
+      color: #FFFFFF;
+      border-color: var(--apple-blue);
+    }
+
+    .voice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .voice-actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .voice-feedback-strip {
+      background: var(--bg-card);
+      border: 1.5px solid var(--apple-blue);
+      border-radius: var(--radius-input);
+      padding: 0.75rem;
+      font-size: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .voice-feedback-strip[hidden] {
+      display: none;
+    }
+
+    .voice-sim-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+    }
+
+    .sim-pill {
+      appearance: none;
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      border: 1px solid rgba(0, 94, 196, 0.3);
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.375rem 0.75rem;
+      min-height: 2.75rem; /* 44px */
+      cursor: pointer;
+    }
+    .sim-pill:hover {
+      background: #DCEBFF;
+    }
+
+    /* Módulo Derecho: Zoom de texto */
+    .zoom-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--apple-blue);
+      color: #FFFFFF;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 0.3125rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .zoom-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .zoom-circle-btn {
+      appearance: none;
+      width: 2.875rem;
+      height: 2.875rem;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      border-radius: 50%;
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-input);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .zoom-circle-btn:hover:not([aria-disabled="true"]) {
+      background: var(--apple-blue-soft);
+      border-color: var(--apple-blue);
+      color: var(--apple-blue);
+    }
+    .zoom-circle-btn[aria-disabled="true"] {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .zoom-slider-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .zoom-range {
+      width: 100%;
+      accent-color: var(--apple-blue);
+      height: 0.5rem;
+      cursor: pointer;
+    }
+
+    .zoom-ticks {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+
+    .zoom-tick-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 0.5rem;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.375rem 0.5rem;
+      min-height: 2.75rem; /* 44px */
+      cursor: pointer;
+    }
+    .zoom-tick-btn:hover {
+      background: var(--bg-card);
+      color: var(--apple-blue);
+    }
+    .zoom-tick-btn[aria-pressed="true"] {
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      border-color: rgba(0, 94, 196, 0.3);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       TARJETA PRINCIPAL DE PANTALLAS
+       ========================================================================== */
+    .main-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 36rem) {
+      .main-card {
+        padding: 1.25rem;
+      }
+    }
+
+    .screen[hidden] {
+      display: none;
+    }
+
+    h1 {
+      font-size: 1.625rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    h2 {
+      font-size: 1.1875rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.625rem;
+      color: var(--ink-primary);
+    }
+
+    p {
+      margin: 0;
+      color: var(--ink-secondary);
+    }
+
+    .meta-line {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       PANTALLA 1: VIDEO ACCESIBLE SIMULADO + TRANSCRIPCIÓN + REQUISITOS
+       ========================================================================== */
+    .video-card {
+      background: #111827;
+      color: #FFFFFF;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      border: 1px solid #374151;
+    }
+
+    .video-viewport {
+      position: relative;
+      padding: 2rem 1.25rem 3.75rem;
+      min-height: 12.5rem;
+      background: radial-gradient(circle at 25% 25%, #1E3A8A 0%, #0F172A 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .video-title-badge {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #DBEAFE;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .video-caption-box {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      background: rgba(0, 0, 0, 0.86);
+      color: #FFFFFF;
+      padding: 0.5rem 0.875rem;
+      border-radius: 0.5rem;
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .video-caption-box[hidden] {
+      display: none;
+    }
+
+    .video-controls {
+      background: #1F2937;
+      padding: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .vid-btn {
+      appearance: none;
+      background: #374151;
+      color: #FFFFFF;
+      border: 1px solid #4B5563;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.5rem 0.875rem;
+      min-height: 2.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    .vid-btn:hover {
+      background: #4B5563;
+    }
+    .vid-btn[aria-pressed="true"] {
+      background: var(--apple-blue);
+      border-color: #93C5FD;
+    }
+
+    .vid-scrubber-wrap {
+      flex: 1 1 10rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: #E5E7EB;
+    }
+    .vid-scrubber {
+      flex: 1 1 auto;
+      accent-color: #60A5FA;
+      cursor: pointer;
+    }
+
+    .transcript-details {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      padding: 0.875rem 1rem;
+    }
+    .transcript-details summary {
+      font-weight: 600;
+      color: var(--apple-blue);
+      cursor: pointer;
+      min-height: 2.75rem;
+      display: flex;
+      align-items: center;
+    }
+    .transcript-body {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.9375rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .req-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: var(--ink-primary);
+    }
+
+    .info-section {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      padding: 1.125rem;
+    }
+
+    /* ==========================================================================
+       PANTALLA 2: FORMULARIO, ESTADO DE BORRADOR, RADIO CARDS Y ADJUNTOS
+       ========================================================================== */
+    .draft-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .draft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid rgba(22, 101, 52, 0.25);
+      border-radius: var(--radius-pill);
+      padding: 0.3125rem 0.875rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .session-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .link-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--apple-blue);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0.25rem 0.375rem;
+      min-height: 2.75rem;
+    }
+    .link-btn:hover {
+      color: var(--apple-blue-hover);
+    }
+
+    /* Banner de errores (WCAG 3.3.1) */
+    .error-banner {
+      background: var(--error-bg);
+      border: 2px solid var(--error-border);
+      border-radius: var(--radius-inner);
+      padding: 1.125rem;
+      color: var(--error-text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+    .error-banner[hidden] {
+      display: none;
+    }
+    .error-banner-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--error-text);
+    }
+    .error-banner ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .error-banner a, .error-jump-btn {
+      color: var(--error-text);
+      font-weight: 700;
+      text-decoration: underline;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      padding: 0.25rem 0;
+      text-align: left;
+    }
+
+    /* Campos del formulario */
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.125rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .field-label {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .req-tag {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .input-with-mic {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+
+    .text-input {
+      flex: 1 1 14rem;
+      min-width: 0;
+      min-height: 3rem; /* 48px */
+      padding: 0.625rem 0.875rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--ink-primary);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-input);
+      border-radius: var(--radius-input);
+      transition: border-color 0.15s ease;
+    }
+    .text-input[aria-invalid="true"] {
+      border-color: var(--error-border);
+      border-width: 2px;
+      background: var(--error-bg);
+    }
+
+    .field-help {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .field-error {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--error-text);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.375rem;
+    }
+    .field-error[hidden] {
+      display: none;
+    }
+
+    /* Selector de Beca (Radio Cards 100% operables por teclado — E6) */
+    fieldset.beca-fieldset {
+      border: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    fieldset.beca-fieldset legend {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 0.5rem;
+      padding: 0;
+    }
+
+    .radio-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .radio-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+      padding: 1rem;
+      min-height: 3.5rem;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-input);
+      border-radius: var(--radius-inner);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .radio-card:hover {
+      background: var(--bg-subtle);
+    }
+    .radio-card input[type="radio"] {
+      width: 1.375rem;
+      height: 1.375rem;
+      margin-top: 0.125rem;
+      accent-color: var(--apple-blue);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .radio-card.is-selected {
+      background: var(--apple-blue-soft);
+      border: 2px solid var(--apple-blue);
+    }
+    .radio-card-title {
+      display: block;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .radio-card-desc {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      margin-top: 0.125rem;
+    }
+
+    /* Zona de carga de documentos (E9 + Undo) */
+    .upload-block {
+      background: var(--bg-canvas);
+      border: 1.5px dashed var(--border-input);
+      border-radius: var(--radius-inner);
+      padding: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .upload-block.drag-over {
+      border-color: var(--apple-blue);
+      background: var(--apple-blue-soft);
+    }
+    .upload-block.has-error {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .file-chip {
+      background: var(--success-bg);
+      border: 1px solid rgba(22, 101, 52, 0.35);
+      border-radius: var(--radius-input);
+      padding: 0.625rem 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem;
+      color: var(--success-text);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .file-chip[hidden] {
+      display: none;
+    }
+
+    .undo-bar {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: var(--radius-input);
+      padding: 0.625rem 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem;
+      color: var(--warn-text);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .undo-bar[hidden] {
+      display: none;
+    }
+
+    /* Botonera inferior adaptable (E8: nunca se recorta al 200%) */
+    .actions-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .actions-footer .btn {
+      flex: 1 1 12rem;
+    }
+
+    /* ==========================================================================
+       PANTALLA 3: REVISIÓN Y CONFIRMACIÓN
+       ========================================================================== */
+    .summary-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      padding: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .summary-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .summary-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.375rem;
+      font-size: 0.9375rem;
+      padding-top: 0.375rem;
+      border-top: 1px solid rgba(210, 210, 215, 0.6);
+    }
+    .summary-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .badge-ok {
+      color: var(--success-text);
+      font-weight: 700;
+    }
+    .badge-missing {
+      color: var(--error-text);
+      font-weight: 700;
+    }
+
+    .confirm-card {
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      border-radius: var(--radius-inner);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .confirm-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: var(--success-border);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .tracking-code {
+      display: inline-block;
+      background: var(--bg-card);
+      border: 1.5px solid var(--success-border);
+      border-radius: var(--radius-input);
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--success-text);
+      align-self: flex-start;
+    }
+
+    /* ==========================================================================
+       MODALES ACCESIBLES (ROLE=DIALOG, FOCUS TRAP, ESC)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 29, 31, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 900;
+      overflow-y: auto;
+    }
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 36rem;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.125rem;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1.5px solid var(--warn-border);
+      border-radius: var(--radius-pill);
+      padding: 0.375rem 0.875rem;
+      font-weight: 700;
+      font-size: 1rem;
+      align-self: flex-start;
+    }
+
+    .toast-banner {
+      background: var(--apple-blue-soft);
+      border: 1.5px solid var(--apple-blue);
+      color: var(--ink-primary);
+      border-radius: var(--radius-input);
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .toast-banner[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       PREFERENCIAS DEL SISTEMA: REDUCED MOTION & FORCED COLORS (WCAG 2.2)
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .a11y-dock, .main-card, .btn, .text-input, .radio-card, .modal-dialog {
+        border: 2px solid ButtonText;
+      }
+      .step-btn[aria-current="step"], .btn-primary {
+        background: Highlight;
+        color: HighlightText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Enlace de salto para teclado y lectores de pantalla (WCAG 2.4.1) -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Anunciador global accesible para tecnologías de asistencia (WCAG 4.1.3) -->
+  <div id="global-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Cabecera superior minimalista (NO sticky para no tapar foco al 200% — WCAG 2.4.11) -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="brand">
+        <span class="brand-title">Conecta Campus</span>
+        <span class="brand-sub">Universidad Valle Central</span>
+      </div>
+
+      <nav aria-label="Progreso de solicitud">
+        <ol class="stepper">
+          <li>
+            <button type="button" class="step-btn" id="nav-step-1" aria-current="step" data-goto="1">
+              <span class="step-mark" aria-hidden="true">1.</span> Requisitos
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-btn" id="nav-step-2" data-goto="2">
+              <span class="step-mark" aria-hidden="true">2.</span> Formulario y adjuntos
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-btn" id="nav-step-3" data-goto="3">
+              <span class="step-mark" aria-hidden="true">3.</span> Revisión y envío
+            </button>
+          </li>
+        </ol>
+      </nav>
+
+      <button type="button" class="btn btn-outline" id="btn-open-help" aria-haspopup="dialog">
+        <span aria-hidden="true">?</span> Ayuda
+      </button>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <!-- ======================================================================
+         DOCK DE ACCESIBILIDAD RÁPIDA (PRIMER PUNTO FOCAL — ISO 9241-210 + WCAG)
+         ====================================================================== -->
+    <section class="a11y-dock" aria-label="Accesibilidad rápida">
+      <div class="dock-header">
+        <span class="dock-eyebrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="8" r="1.5" fill="currentColor"></circle>
+            <path d="M7 11.5h10M12 11.5v6M9.5 18.5L12 15l2.5 3.5"></path>
+          </svg>
+          Accesibilidad rápida
+        </span>
+        <span class="dock-hint">Adapta voz y tamaño de texto antes de comenzar</span>
+      </div>
+
+      <div class="dock-grid">
+        <!-- MÓDULO IZQUIERDO: MICRÓFONO INMERSIVO -->
+        <div class="dock-module voice-module" id="voice-module">
+          <div>
+            <div class="module-title-row">
+              <div>
+                <h2 class="module-title">Micrófono Inmersivo</h2>
+                <p class="module-sub">Dictado y comandos de voz</p>
+              </div>
+              <span class="status-pill" id="voice-status-pill">Inactivo</span>
+            </div>
+
+            <div class="voice-visual-row" aria-hidden="true">
+              <div class="waveform">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+              <div class="mic-orb-wrap">
+                <div class="mic-halo"></div>
+                <div class="mic-orb">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                    <path d="M5 10a7 7 0 0 0 14 0"></path>
+                    <line x1="12" y1="17" x2="12" y2="22"></line>
+                    <line x1="8" y1="22" x2="16" y2="22"></line>
+                  </svg>
+                </div>
+              </div>
+              <div class="waveform">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="voice-actions">
+            <button type="button" class="btn btn-primary" id="btn-toggle-voice" aria-pressed="false">
+              <span aria-hidden="true">🎙️</span> Activar voz
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-read-screen" aria-pressed="false">
+              <span aria-hidden="true">🔊</span> Leer pantalla
+            </button>
+          </div>
+
+          <!-- Banda de feedback en vivo + comandos simulados clicables -->
+          <div class="voice-feedback-strip" id="voice-feedback-strip" hidden>
+            <div id="voice-transcript-text" aria-live="polite">
+              Escuchando comandos o dictado…
+            </div>
+            <div class="voice-sim-pills" role="group" aria-label="Comandos de voz de prueba rápida">
+              <button type="button" class="sim-pill" data-sim-cmd="iniciar solicitud">Di: «Iniciar solicitud»</button>
+              <button type="button" class="sim-pill" data-sim-cmd="beca socioeconómica">Di: «Beca Socioeconómica»</button>
+              <button type="button" class="sim-pill" data-sim-cmd="zoom doscientos">Di: «Zoom 200%»</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MÓDULO DERECHO: ZOOM DE TEXTO HASTA 200% -->
+        <div class="dock-module" role="group" aria-label="Control de tamaño del texto hasta 200%">
+          <div>
+            <div class="module-title-row">
+              <div>
+                <h2 class="module-title">Zoom de texto</h2>
+                <p class="module-sub">Amplía sin recortar botones</p>
+              </div>
+              <span class="zoom-badge" id="zoom-badge">100% — escala hasta 200%</span>
+            </div>
+          </div>
+
+          <div class="zoom-controls-row">
+            <button type="button" class="zoom-circle-btn" id="btn-zoom-out" aria-label="Reducir tamaño del texto" aria-disabled="true">
+              A-
+            </button>
+
+            <div class="zoom-slider-wrap">
+              <label for="zoom-slider" class="sr-only">Nivel de ampliación de texto</label>
+              <input
+                type="range"
+                id="zoom-slider"
+                class="zoom-range"
+                min="0"
+                max="3"
+                step="1"
+                value="0"
+                aria-valuemin="100"
+                aria-valuemax="200"
+                aria-valuenow="100"
+                aria-valuetext="100 por ciento"
+              />
+              <div class="zoom-ticks">
+                <button type="button" class="zoom-tick-btn" data-zoom-idx="0" aria-pressed="true">100%</button>
+                <button type="button" class="zoom-tick-btn" data-zoom-idx="1" aria-pressed="false">125%</button>
+                <button type="button" class="zoom-tick-btn" data-zoom-idx="2" aria-pressed="false">150%</button>
+                <button type="button" class="zoom-tick-btn" data-zoom-idx="3" aria-pressed="false">200%</button>
+              </div>
+            </div>
+
+            <button type="button" class="zoom-circle-btn" id="btn-zoom-in" aria-label="Aumentar tamaño del texto hasta 200%">
+              A+
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notificación general suave (ej. al guardar y salir) -->
+    <div id="global-toast" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- ======================================================================
+         CONTENIDO PRINCIPAL: 3 PANTALLAS INTERACTIVAS
+         ====================================================================== -->
+    <main id="contenido-principal" tabindex="-1">
+
+      <!-- ====================================================================
+           PANTALLA 1: REQUISITOS E INSTRUCCIONES (Resuelve E1 y E2)
+           ==================================================================== -->
+      <section class="main-card screen" id="screen-1" aria-labelledby="h1-screen-1">
+        <div>
+          <h1 id="h1-screen-1">Solicitud de Beca 2026 — Requisitos e instrucciones</h1>
+          <p class="meta-line" style="margin-top: 0.5rem;">
+            <span>Tiempo estimado: 10 min</span>
+            <span aria-hidden="true">·</span>
+            <span>Tu progreso se guarda automáticamente.</span>
+          </p>
+        </div>
+
+        <!-- Reproductor de video accesible con subtítulos sincronizados (E2) -->
+        <div>
+          <h2>Video explicativo: Documentos y fechas clave (2:15 min)</h2>
+          <div class="video-card" aria-label="Reproductor de video explicativo de requisitos">
+            <div class="video-viewport">
+              <span class="video-title-badge" id="vid-scene-label">Escena 1 de 4 · Bienvenida</span>
+              <strong style="font-size: 1.125rem;">Conecta Campus — Guía de Beca 2026</strong>
+              <span style="font-size: 0.875rem; color: #CBD5E1;">Audio narrado con subtítulos en español sincronizados</span>
+              <div class="video-caption-box" id="vid-captions" aria-live="off">
+                [Subtítulos] Bienvenido a Conecta Campus. En dos minutos te explicamos cómo solicitar tu beca 2026.
+              </div>
+            </div>
+
+            <div class="video-controls">
+              <button type="button" class="vid-btn" id="btn-vid-play" aria-pressed="false">
+                <span aria-hidden="true">▶</span> Reproducir
+              </button>
+              <div class="vid-scrubber-wrap">
+                <label for="vid-scrubber" class="sr-only">Progreso del video</label>
+                <span id="vid-time-current">0:00</span>
+                <input type="range" id="vid-scrubber" class="vid-scrubber" min="0" max="135" value="0" aria-valuetext="0 minutos 0 segundos de 2 minutos 15 segundos" />
+                <span>2:15</span>
+              </div>
+              <button type="button" class="vid-btn" id="btn-vid-cc" aria-pressed="true">
+                CC Subtítulos: Activados
+              </button>
+              <button type="button" class="vid-btn" id="btn-vid-mute" aria-pressed="false">
+                <span aria-hidden="true">🔊</span> Audio
+              </button>
+              <button type="button" class="vid-btn" id="btn-vid-speed" aria-label="Velocidad de reproducción 1x">
+                1x
+              </button>
+            </div>
+          </div>
+
+          <div style="margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.625rem;">
+            <details class="transcript-details">
+              <summary>Ver transcripción completa del video</summary>
+              <div class="transcript-body">
+                <p><strong>[0:00 – 0:30]</strong> Bienvenido a Conecta Campus de la Universidad Valle Central. En este video te explicamos los documentos y fechas clave para completar tu solicitud de beca 2026.</p>
+                <p><strong>[0:31 – 1:10]</strong> Antes de empezar, ten listos dos documentos obligatorios en formato PDF, JPG o PNG (máximo 5 MB cada uno): tu constancia de matrícula vigente y el sustento de ingresos familiares.</p>
+                <p><strong>[1:11 – 1:45]</strong> Puedes elegir entre Beca Socioeconómica, Beca de Excelencia Académica o Beca Deportiva y Cultural. Tu formulario se guarda automáticamente para que no pierdas tu avance si tu conexión falla.</p>
+                <p><strong>[1:46 – 2:15]</strong> Recuerda enviar tu solicitud antes del 15 de diciembre a las 11:59 p. m. Los resultados se publicarán el 22 de diciembre en tu correo institucional.</p>
+              </div>
+            </details>
+            <div>
+              <button type="button" class="btn btn-outline" id="btn-download-transcript">
+                <span aria-hidden="true">↓</span> Descargar transcripción (.TXT)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Requisitos en HTML semántico puro (Resuelve E1: no imagen con texto) -->
+        <div class="info-section">
+          <h2>Documentos que debes tener listos</h2>
+          <ul class="req-list">
+            <li><strong>Constancia de matrícula vigente</strong> (Obligatorio · PDF, JPG o PNG, máx. 5 MB).</li>
+            <li><strong>Sustento de ingresos familiares</strong> (Obligatorio · PDF, JPG o PNG, máx. 5 MB).</li>
+            <li><strong>Documento de identidad vigente</strong> (Opcional en esta etapa de demostración).</li>
+          </ul>
+        </div>
+
+        <div class="info-section">
+          <h2>Fechas importantes</h2>
+          <ul class="req-list">
+            <li><strong>Cierre de convocatoria:</strong> 15 de diciembre de 2026, 11:59 p. m.</li>
+            <li><strong>Publicación de resultados:</strong> 22 de diciembre de 2026 en tu correo institucional.</li>
+          </ul>
+        </div>
+
+        <div class="actions-footer" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" id="btn-start-application" style="flex: 0 1 auto;">
+            Iniciar solicitud <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PANTALLA 2: FORMULARIO Y ADJUNTOS (Resuelve E3–E9, E12 + Deshacer)
+           ==================================================================== -->
+      <section class="main-card screen" id="screen-2" aria-labelledby="h1-screen-2" hidden>
+        <div class="draft-strip">
+          <span class="draft-pill" id="draft-status-pill">
+            <span aria-hidden="true">✓</span> Borrador guardado automáticamente
+          </span>
+          <div class="session-meta">
+            <span id="session-timer-display">Sesión activa: 30:00</span>
+            <button type="button" class="link-btn" id="btn-test-session">Probar aviso de sesión</button>
+          </div>
+        </div>
+
+        <div>
+          <h1 id="h1-screen-2">Completa tus datos y adjunta tus documentos</h1>
+          <p style="margin-top: 0.375rem;">
+            Los campos marcados con <strong>(Obligatorio)</strong> son necesarios para enviar tu solicitud.
+          </p>
+        </div>
+
+        <!-- Banner de resumen de errores (WCAG 3.3.1) -->
+        <div id="form-error-banner" class="error-banner" role="alert" tabindex="-1" hidden>
+          <p class="error-banner-title" id="form-error-title">Revisa los siguientes campos antes de continuar:</p>
+          <ul id="form-error-list"></ul>
+        </div>
+
+        <form id="beca-form" novalidate>
+          <!-- Sección 1: Datos del estudiante (E3 y E4) -->
+          <div class="form-section">
+            <h2>1. Datos del estudiante</h2>
+
+            <div class="field-group">
+              <label for="input-nombre" class="field-label">
+                Nombre completo <span class="req-tag">(Obligatorio)</span>
+              </label>
+              <div class="input-with-mic">
+                <input
+                  type="text"
+                  id="input-nombre"
+                  name="nombre"
+                  class="text-input"
+                  autocomplete="name"
+                  aria-required="true"
+                  aria-describedby="help-nombre err-nombre"
+                />
+                <button type="button" class="btn btn-soft btn-dictate-field" data-target="input-nombre" aria-label="Dictar Nombre completo">
+                  <span aria-hidden="true">🎙️</span> Dictar
+                </button>
+              </div>
+              <span id="help-nombre" class="field-help">Escribe o dicta tus nombres y apellidos tal como figuran en tu DNI.</span>
+              <span id="err-nombre" class="field-error" hidden></span>
+            </div>
+
+            <div class="field-group">
+              <label for="input-correo" class="field-label">
+                Correo institucional <span class="req-tag">(Obligatorio)</span>
+              </label>
+              <div class="input-with-mic">
+                <input
+                  type="email"
+                  id="input-correo"
+                  name="correo"
+                  class="text-input"
+                  autocomplete="email"
+                  aria-required="true"
+                  aria-describedby="help-correo err-correo"
+                />
+                <button type="button" class="btn btn-soft btn-dictate-field" data-target="input-correo" aria-label="Dictar Correo institucional">
+                  <span aria-hidden="true">🎙️</span> Dictar
+                </button>
+              </div>
+              <span id="help-correo" class="field-help">Ejemplo: usuario@vallecentral.edu.pe</span>
+              <span id="err-correo" class="field-error" hidden></span>
+            </div>
+
+            <div class="field-group">
+              <label for="input-telefono" class="field-label">
+                Teléfono celular <span class="req-tag">(Opcional)</span>
+              </label>
+              <div class="input-with-mic">
+                <input
+                  type="tel"
+                  id="input-telefono"
+                  name="telefono"
+                  class="text-input"
+                  autocomplete="tel"
+                  aria-describedby="help-telefono"
+                />
+                <button type="button" class="btn btn-soft btn-dictate-field" data-target="input-telefono" aria-label="Dictar Teléfono celular">
+                  <span aria-hidden="true">🎙️</span> Dictar
+                </button>
+              </div>
+              <span id="help-telefono" class="field-help">Solo para avisos sobre el estado de tu beca.</span>
+            </div>
+          </div>
+
+          <!-- Sección 2: Tipo de beca (E6: 100% operable por teclado) -->
+          <div class="form-section" style="margin-top: 1.75rem;">
+            <fieldset class="beca-fieldset" aria-describedby="err-beca">
+              <legend>2. Tipo de beca <span class="req-tag">(Obligatorio)</span></legend>
+              <div class="radio-cards">
+                <label class="radio-card" for="beca-socio">
+                  <input type="radio" id="beca-socio" name="tipoBeca" value="Beca Socioeconómica" />
+                  <span>
+                    <span class="radio-card-title">Beca Socioeconómica</span>
+                    <span class="radio-card-desc">Cubre hasta el 100 % de la pensión académica.</span>
+                  </span>
+                </label>
+
+                <label class="radio-card" for="beca-excelencia">
+                  <input type="radio" id="beca-excelencia" name="tipoBeca" value="Beca de Excelencia Académica" />
+                  <span>
+                    <span class="radio-card-title">Beca de Excelencia Académica</span>
+                    <span class="radio-card-desc">Para estudiantes con promedio ponderado igual o superior a 16.</span>
+                  </span>
+                </label>
+
+                <label class="radio-card" for="beca-deportiva">
+                  <input type="radio" id="beca-deportiva" name="tipoBeca" value="Beca Deportiva o Cultural" />
+                  <span>
+                    <span class="radio-card-title">Beca Deportiva o Cultural</span>
+                    <span class="radio-card-desc">Para representantes oficiales de la Universidad Valle Central.</span>
+                  </span>
+                </label>
+              </div>
+              <span id="err-beca" class="field-error" hidden></span>
+            </fieldset>
+          </div>
+
+          <!-- Sección 3: Documentos adjuntos (E9 + Deshacer) -->
+          <div class="form-section" style="margin-top: 1.75rem;">
+            <div>
+              <h2>3. Documentos adjuntos</h2>
+              <p>
+                Adjunta tu constancia de matrícula vigente en formato PDF, JPG o PNG (tamaño máximo: 5 MB). Pulsa el botón «Seleccionar archivo» para buscar el documento en tu computadora o teléfono; también puedes arrastrarlo dentro del recuadro si utilizas ratón.
+              </p>
+            </div>
+
+            <!-- Documento 1: Constancia de matrícula -->
+            <div class="upload-block" id="dropzone-constancia" data-doc="constancia">
+              <div>
+                <strong style="font-size: 0.9375rem;">Constancia de matrícula vigente <span class="req-tag">(Obligatorio)</span></strong>
+                <p class="field-help">Formatos permitidos: PDF, JPG o PNG (máx. 5 MB).</p>
+              </div>
+
+              <input type="file" id="file-constancia" class="sr-only" accept=".pdf,.jpg,.jpeg,.png" aria-label="Seleccionar archivo para Constancia de matrícula vigente" />
+
+              <div class="upload-actions">
+                <button type="button" class="btn btn-primary" id="btn-pick-constancia">
+                  <span aria-hidden="true">📎</span> Seleccionar archivo
+                </button>
+                <span class="field-help">o arrastra el archivo aquí</span>
+                <button type="button" class="btn btn-outline" id="btn-mock-constancia">
+                  Cargar PDF de ejemplo
+                </button>
+              </div>
+
+              <div class="file-chip" id="chip-constancia" hidden>
+                <span id="chip-constancia-text">✓ constancia_matricula_2026.pdf (1.2 MB)</span>
+                <button type="button" class="btn btn-danger-outline" id="btn-del-constancia" aria-label="Eliminar Constancia de matrícula vigente">
+                  Eliminar
+                </button>
+              </div>
+
+              <div class="undo-bar" id="undo-constancia" role="status" hidden>
+                <span id="undo-constancia-text">Se quitó el archivo.</span>
+                <button type="button" class="btn btn-warn-outline" id="btn-undo-constancia">
+                  <span aria-hidden="true">↩</span> Deshacer
+                </button>
+              </div>
+
+              <span id="err-constancia" class="field-error" hidden></span>
+            </div>
+
+            <!-- Documento 2: Sustento de ingresos familiares -->
+            <div class="upload-block" id="dropzone-ingresos" data-doc="ingresos">
+              <div>
+                <strong style="font-size: 0.9375rem;">Sustento de ingresos familiares <span class="req-tag">(Obligatorio)</span></strong>
+                <p class="field-help">Formatos permitidos: PDF, JPG o PNG (máx. 5 MB).</p>
+              </div>
+
+              <input type="file" id="file-ingresos" class="sr-only" accept=".pdf,.jpg,.jpeg,.png" aria-label="Seleccionar archivo para Sustento de ingresos familiares" />
+
+              <div class="upload-actions">
+                <button type="button" class="btn btn-primary" id="btn-pick-ingresos">
+                  <span aria-hidden="true">📎</span> Seleccionar archivo
+                </button>
+                <span class="field-help">o arrastra el archivo aquí</span>
+                <button type="button" class="btn btn-outline" id="btn-mock-ingresos">
+                  Cargar PDF de ejemplo
+                </button>
+              </div>
+
+              <div class="file-chip" id="chip-ingresos" hidden>
+                <span id="chip-ingresos-text">✓ sustento_ingresos_2026.pdf (940 KB)</span>
+                <button type="button" class="btn btn-danger-outline" id="btn-del-ingresos" aria-label="Eliminar Sustento de ingresos familiares">
+                  Eliminar
+                </button>
+              </div>
+
+              <div class="undo-bar" id="undo-ingresos" role="status" hidden>
+                <span id="undo-ingresos-text">Se quitó el archivo.</span>
+                <button type="button" class="btn btn-warn-outline" id="btn-undo-ingresos">
+                  <span aria-hidden="true">↩</span> Deshacer
+                </button>
+              </div>
+
+              <span id="err-ingresos" class="field-error" hidden></span>
+            </div>
+          </div>
+
+          <div class="actions-footer" style="margin-top: 1.75rem;">
+            <button type="button" class="btn btn-outline" id="btn-back-to-1">
+              <span aria-hidden="true">←</span> Volver a requisitos
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-go-to-3">
+              Revisar y continuar <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ====================================================================
+           PANTALLA 3: REVISIÓN Y CONFIRMACIÓN (Resuelve E10 y E11)
+           ==================================================================== -->
+      <section class="main-card screen" id="screen-3" aria-labelledby="h1-screen-3" hidden>
+        <!-- ESTADO A: Revisión previa al envío -->
+        <div id="review-state" style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div>
+            <h1 id="h1-screen-3">Revisa tu solicitud antes de enviarla</h1>
+            <p style="margin-top: 0.375rem;">Verifica que tus datos y documentos obligatorios estén completos.</p>
+          </div>
+
+          <!-- Banner de error en envío (E10) -->
+          <div id="review-error-banner" class="error-banner" role="alert" tabindex="-1" hidden>
+            <p class="error-banner-title">No se pudo enviar tu solicitud. Corrige lo siguiente:</p>
+            <ul id="review-error-list"></ul>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-header">
+              <h2 style="margin: 0;">Datos del estudiante</h2>
+              <button type="button" class="btn btn-outline" data-edit-focus="input-nombre">Editar</button>
+            </div>
+            <ul class="summary-list">
+              <li class="summary-item">
+                <span>Nombre completo:</span>
+                <strong id="rev-nombre">—</strong>
+              </li>
+              <li class="summary-item">
+                <span>Correo institucional:</span>
+                <strong id="rev-correo">—</strong>
+              </li>
+              <li class="summary-item">
+                <span>Teléfono celular:</span>
+                <strong id="rev-telefono">No indicado</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-header">
+              <h2 style="margin: 0;">Tipo de beca</h2>
+              <button type="button" class="btn btn-outline" data-edit-focus="beca-socio">Editar</button>
+            </div>
+            <ul class="summary-list">
+              <li class="summary-item">
+                <span>Modalidad elegida:</span>
+                <strong id="rev-beca">—</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-header">
+              <h2 style="margin: 0;">Documentos adjuntos</h2>
+              <button type="button" class="btn btn-outline" data-edit-focus="btn-pick-constancia">Editar</button>
+            </div>
+            <ul class="summary-list">
+              <li class="summary-item">
+                <span>Constancia de matrícula vigente:</span>
+                <span id="rev-constancia">—</span>
+              </li>
+              <li class="summary-item">
+                <span>Sustento de ingresos familiares:</span>
+                <span id="rev-ingresos">—</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="actions-footer">
+            <button type="button" class="btn btn-outline" id="btn-back-to-2">
+              <span aria-hidden="true">←</span> Volver al formulario
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-submit-final">
+              Enviar solicitud
+            </button>
+          </div>
+        </div>
+
+        <!-- ESTADO B: Confirmación exitosa (Resuelve E11) -->
+        <div id="confirm-state" hidden style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="confirm-card">
+            <span class="confirm-icon" aria-hidden="true">✓</span>
+            <h1 id="h1-confirm" tabindex="-1">Solicitud registrada con éxito</h1>
+            <span class="tracking-code">Código de seguimiento: BC-2026-04821</span>
+            <p id="confirm-message-text" style="color: var(--ink-primary);"></p>
+          </div>
+
+          <div class="actions-footer">
+            <button type="button" class="btn btn-primary" id="btn-download-receipt">
+              <span aria-hidden="true">↓</span> Descargar comprobante (.TXT)
+            </button>
+            <button type="button" class="btn btn-soft" id="btn-speak-confirm">
+              <span aria-hidden="true">🔊</span> Escuchar resumen
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-reset-home">
+              Volver al inicio
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: ? AYUDA Y SOPORTE (WCAG 3.2.6 + Nielsen H10)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-help-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-help-title" id="modal-help">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-help-title">Ayuda y soporte — Conecta Campus</h2>
+        <button type="button" class="btn btn-outline" id="btn-close-help" aria-label="Cerrar ventana de ayuda">
+          Cerrar
+        </button>
+      </div>
+
+      <div class="info-section">
+        <h3 style="margin: 0 0 0.5rem; font-size: 1rem;">Preguntas frecuentes</h3>
+        <ul class="req-list">
+          <li><strong>¿Pierdo mis datos si se corta el internet?</strong> No. Tu borrador se guarda automáticamente en este dispositivo con cada cambio.</li>
+          <li><strong>¿Cómo navego solo con teclado?</strong> Usa <kbd>Tab</kbd> y <kbd>Shift + Tab</kbd> para moverte, <kbd>Flechas</kbd> para elegir el tipo de beca, <kbd>Enter</kbd> o <kbd>Espacio</kbd> para activar botones y <kbd>Esc</kbd> para cerrar ventanas.</li>
+        </ul>
+      </div>
+
+      <div class="info-section">
+        <h3 style="margin: 0 0 0.5rem; font-size: 1rem;">Contacto — Oficina de Becas</h3>
+        <p><strong>Correo:</strong> becas@vallecentral.edu.pe</p>
+        <p><strong>Teléfono / WhatsApp:</strong> (01) 555-0190 · Lunes a viernes, 8:00 a. m. a 6:00 p. m.</p>
+      </div>
+
+      <div class="info-section" style="border-color: var(--apple-blue);">
+        <h3 style="margin: 0 0 0.5rem; font-size: 1rem; color: var(--apple-blue);">Panel de pruebas WCAG 2.2 (para evaluación)</h3>
+        <p style="margin-bottom: 0.75rem; font-size: 0.875rem;">Herramientas rápidas para verificar escenarios del caso práctico:</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <button type="button" class="btn btn-soft" id="btn-sim-session-from-help">
+            Simular aviso de vencimiento de sesión (E12)
+          </button>
+          <button type="button" class="btn btn-danger-outline" id="btn-clear-draft">
+            Borrar borrador guardado
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: AVISO DE VENCIMIENTO DE SESIÓN (Resuelve E12 — WCAG 2.2.1)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-session-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-session-title" id="modal-session">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-session-title">Tu sesión está por vencer</h2>
+      </div>
+
+      <span class="countdown-pill" id="session-modal-countdown" aria-live="off">
+        Tiempo restante: 02:00
+      </span>
+
+      <p style="color: var(--ink-primary);">
+        Por seguridad, tu sesión se cerrará en 2 minutos debido a inactividad. No perderás la información ingresada porque tu borrador se guardó automáticamente. Pulsa «Extender sesión 30 minutos» para continuar ahora o «Guardar y salir» para retomarlo más tarde.
+      </p>
+
+      <div class="actions-footer">
+        <button type="button" class="btn btn-outline" id="btn-save-and-exit">
+          Guardar y salir
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-extend-session">
+          Extender sesión 30 minutos
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         ESTADO GLOBAL Y PERSISTENCIA (localStorage)
+         ====================================================================== */
+      const STORAGE_KEY = 'conecta_campus_beca_2026_v1';
+      const ZOOM_LEVELS = [100, 125, 150, 200];
+      const ZOOM_PX = [16, 20, 24, 32];
+
+      const state = {
+        currentScreen: 1,
+        submitted: false,
+        zoomIdx: 0,
+        nombre: '',
+        correo: '',
+        telefono: '',
+        tipoBeca: '',
+        files: {
+          constancia: null, // { name, size }
+          ingresos: null
+        },
+        deletedFiles: {
+          constancia: null,
+          ingresos: null
+        },
+        sessionSeconds: 1800, // 30 min
+        modalCountdownSeconds: 120,
+        isListening: false,
+        dictationTargetId: null,
+        isSpeaking: false,
+        lastFocusedBeforeModal: null
+      };
+
+      const announcer = document.getElementById('global-announcer');
+      function announce(msg) {
+        announcer.textContent = '';
+        window.setTimeout(() => {
+          announcer.textContent = msg;
+        }, 40);
+      }
+
+      function formatTimeNow() {
+        const now = new Date();
+        return now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function saveDraft(silent) {
+        try {
+          const payload = {
+            zoomIdx: state.zoomIdx,
+            nombre: state.nombre,
+            correo: state.correo,
+            telefono: state.telefono,
+            tipoBeca: state.tipoBeca,
+            files: state.files
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          const pill = document.getElementById('draft-status-pill');
+          if (pill) {
+            pill.innerHTML = '<span aria-hidden="true">✓</span> Borrador guardado automáticamente · ' + formatTimeNow();
+          }
+          if (!silent) announce('Borrador guardado automáticamente.');
+        } catch (e) {
+          // Ignorar errores de almacenamiento en modo privado estricto
+        }
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (typeof data.zoomIdx === 'number' && data.zoomIdx >= 0 && data.zoomIdx <= 3) {
+            state.zoomIdx = data.zoomIdx;
+          }
+          state.nombre = data.nombre || '';
+          state.correo = data.correo || '';
+          state.telefono = data.telefono || '';
+          state.tipoBeca = data.tipoBeca || '';
+          if (data.files) {
+            state.files.constancia = data.files.constancia || null;
+            state.files.ingresos = data.files.ingresos || null;
+          }
+        } catch (e) {
+          // Ignorar JSON corrupto
+        }
+      }
+
+      /* ======================================================================
+         CONTROL DE ZOOM DE TEXTO HASTA 200% (WCAG 1.4.4 / 1.4.8)
+         ====================================================================== */
+      const zoomSlider = document.getElementById('zoom-slider');
+      const zoomBadge = document.getElementById('zoom-badge');
+      const btnZoomOut = document.getElementById('btn-zoom-out');
+      const btnZoomIn = document.getElementById('btn-zoom-in');
+      const zoomTickBtns = document.querySelectorAll('.zoom-tick-btn');
+
+      function applyZoom(idx, shouldAnnounce) {
+        const clamped = Math.max(0, Math.min(3, idx));
+        state.zoomIdx = clamped;
+        const pct = ZOOM_LEVELS[clamped];
+        document.documentElement.style.fontSize = ZOOM_PX[clamped] + 'px';
+        document.documentElement.setAttribute('data-zoom', String(pct));
+
+        zoomSlider.value = String(clamped);
+        zoomSlider.setAttribute('aria-valuenow', String(pct));
+        zoomSlider.setAttribute('aria-valuetext', pct + ' por ciento');
+        zoomBadge.textContent = pct + '% — escala hasta 200%';
+
+        btnZoomOut.setAttribute('aria-disabled', clamped === 0 ? 'true' : 'false');
+        btnZoomIn.setAttribute('aria-disabled', clamped === 3 ? 'true' : 'false');
+
+        zoomTickBtns.forEach((btn) => {
+          const bIdx = Number(btn.getAttribute('data-zoom-idx'));
+          btn.setAttribute('aria-pressed', bIdx === clamped ? 'true' : 'false');
+        });
+
+        saveDraft(true);
+        if (shouldAnnounce) {
+          announce('Tamaño de texto ajustado al ' + pct + ' por ciento.');
+        }
+      }
+
+      btnZoomOut.addEventListener('click', () => {
+        if (state.zoomIdx > 0) applyZoom(state.zoomIdx - 1, true);
+      });
+      btnZoomIn.addEventListener('click', () => {
+        if (state.zoomIdx < 3) applyZoom(state.zoomIdx + 1, true);
+      });
+      zoomSlider.addEventListener('input', (e) => {
+        applyZoom(Number(e.target.value), true);
+      });
+      zoomTickBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyZoom(Number(btn.getAttribute('data-zoom-idx')), true);
+        });
+      });
+
+      /* ======================================================================
+         NAVEGACIÓN ENTRE LAS 3 PANTALLAS
+         ====================================================================== */
+      const screens = {
+        1: document.getElementById('screen-1'),
+        2: document.getElementById('screen-2'),
+        3: document.getElementById('screen-3')
+      };
+      const navBtns = {
+        1: document.getElementById('nav-step-1'),
+        2: document.getElementById('nav-step-2'),
+        3: document.getElementById('nav-step-3')
+      };
+
+      function goToScreen(num, focusElementId) {
+        state.currentScreen = num;
+        Object.keys(screens).forEach((k) => {
+          const n = Number(k);
+          screens[n].hidden = n !== num;
+          if (n === num) {
+            navBtns[n].setAttribute('aria-current', 'step');
+            navBtns[n].classList.remove('completed');
+            navBtns[n].querySelector('.step-mark').textContent = n + '.';
+          } else {
+            navBtns[n].removeAttribute('aria-current');
+            if (n < num) {
+              navBtns[n].classList.add('completed');
+              navBtns[n].querySelector('.step-mark').textContent = '✓';
+            } else {
+              navBtns[n].classList.remove('completed');
+              navBtns[n].querySelector('.step-mark').textContent = n + '.';
+            }
+          }
+        });
+
+        if (num === 3) {
+          renderReviewSummary();
+          document.getElementById('review-state').hidden = state.submitted;
+          document.getElementById('confirm-state').hidden = !state.submitted;
+        }
+
+        const titles = {
+          1: 'Requisitos — Solicitud de Beca Accesible | Conecta Campus',
+          2: 'Formulario y adjuntos — Solicitud de Beca Accesible | Conecta Campus',
+          3: state.submitted
+            ? 'Confirmación — Solicitud registrada | Conecta Campus'
+            : 'Revisión y envío — Solicitud de Beca Accesible | Conecta Campus'
+        };
+        document.title = titles[num];
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (focusElementId) {
+          const target = document.getElementById(focusElementId);
+          if (target) {
+            window.setTimeout(() => target.focus(), 80);
+            return;
+          }
+        }
+        const mainEl = document.getElementById('contenido-principal');
+        if (mainEl) mainEl.focus();
+      }
+
+      Object.keys(navBtns).forEach((k) => {
+        navBtns[k].addEventListener('click', () => {
+          const targetStep = Number(k);
+          if (targetStep === 3 && state.currentScreen === 2) {
+            state.submitted = false;
+          }
+          goToScreen(targetStep);
+        });
+      });
+
+      document.getElementById('btn-start-application').addEventListener('click', () => goToScreen(2, 'input-nombre'));
+      document.getElementById('btn-back-to-1').addEventListener('click', () => goToScreen(1));
+      document.getElementById('btn-back-to-2').addEventListener('click', () => {
+        state.submitted = false;
+        goToScreen(2);
+      });
+
+      /* ======================================================================
+         PANTALLA 1: VIDEO ACCESIBLE SIMULADO CON SUBTÍTULOS (E2)
+         ====================================================================== */
+      const vidCaptionsData = [
+        { start: 0, end: 30, scene: 'Escena 1 de 4 · Bienvenida', text: '[Subtítulos] Bienvenido a Conecta Campus. En dos minutos te explicamos cómo solicitar tu beca 2026.' },
+        { start: 31, end: 70, scene: 'Escena 2 de 4 · Documentos obligatorios', text: '[Subtítulos] Ten listos en PDF, JPG o PNG (máx. 5 MB): constancia de matrícula y sustento de ingresos familiares.' },
+        { start: 71, end: 105, scene: 'Escena 3 de 4 · Modalidades y autoguardado', text: '[Subtítulos] Elige entre Beca Socioeconómica, Excelencia o Deportiva. Tu borrador se guarda automáticamente.' },
+        { start: 106, end: 135, scene: 'Escena 4 de 4 · Fechas clave', text: '[Subtítulos] Envía tu solicitud antes del 15 de diciembre. Resultados el 22 de diciembre en tu correo institucional.' }
+      ];
+
+      let vidSeconds = 0;
+      let vidPlaying = false;
+      let vidTimer = null;
+      let vidSpeedIdx = 0;
+      const vidSpeeds = [1, 1.25, 1.5];
+
+      const btnVidPlay = document.getElementById('btn-vid-play');
+      const vidScrubber = document.getElementById('vid-scrubber');
+      const vidTimeCurrent = document.getElementById('vid-time-current');
+      const vidCaptionsEl = document.getElementById('vid-captions');
+      const vidSceneLabel = document.getElementById('vid-scene-label');
+      const btnVidCC = document.getElementById('btn-vid-cc');
+      const btnVidMute = document.getElementById('btn-vid-mute');
+      const btnVidSpeed = document.getElementById('btn-vid-speed');
+
+      function formatMMSS(sec) {
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function updateVideoUI() {
+        vidScrubber.value = String(vidSeconds);
+        vidTimeCurrent.textContent = formatMMSS(vidSeconds);
+        vidScrubber.setAttribute('aria-valuetext', formatMMSS(vidSeconds) + ' de 2:15');
+        const seg = vidCaptionsData.find((c) => vidSeconds >= c.start && vidSeconds <= c.end) || vidCaptionsData[0];
+        vidSceneLabel.textContent = seg.scene;
+        vidCaptionsEl.textContent = seg.text;
+      }
+
+      function toggleVideoPlay() {
+        vidPlaying = !vidPlaying;
+        btnVidPlay.setAttribute('aria-pressed', String(vidPlaying));
+        btnVidPlay.innerHTML = vidPlaying
+          ? '<span aria-hidden="true">⏸</span> Pausar'
+          : '<span aria-hidden="true">▶</span> Reproducir';
+
+        if (vidTimer) clearInterval(vidTimer);
+        if (vidPlaying) {
+          if (vidSeconds >= 135) vidSeconds = 0;
+          vidTimer = setInterval(() => {
+            vidSeconds += vidSpeeds[vidSpeedIdx];
+            if (vidSeconds >= 135) {
+              vidSeconds = 135;
+              toggleVideoPlay();
+            }
+            updateVideoUI();
+          }, 1000);
+        }
+      }
+
+      btnVidPlay.addEventListener('click', toggleVideoPlay);
+      vidScrubber.addEventListener('input', (e) => {
+        vidSeconds = Number(e.target.value);
+        updateVideoUI();
+      });
+
+      btnVidCC.addEventListener('click', () => {
+        const active = btnVidCC.getAttribute('aria-pressed') === 'true';
+        const next = !active;
+        btnVidCC.setAttribute('aria-pressed', String(next));
+        btnVidCC.textContent = next ? 'CC Subtítulos: Activados' : 'CC Subtítulos: Desactivados';
+        vidCaptionsEl.hidden = !next;
+        announce(next ? 'Subtítulos activados.' : 'Subtítulos desactivados.');
+      });
+
+      btnVidMute.addEventListener('click', () => {
+        const muted = btnVidMute.getAttribute('aria-pressed') === 'true';
+        const next = !muted;
+        btnVidMute.setAttribute('aria-pressed', String(next));
+        btnVidMute.innerHTML = next
+          ? '<span aria-hidden="true">🔇</span> Silenciado'
+          : '<span aria-hidden="true">🔊</span> Audio';
+      });
+
+      btnVidSpeed.addEventListener('click', () => {
+        vidSpeedIdx = (vidSpeedIdx + 1) % vidSpeeds.length;
+        const spd = vidSpeeds[vidSpeedIdx] + 'x';
+        btnVidSpeed.textContent = spd;
+        btnVidSpeed.setAttribute('aria-label', 'Velocidad de reproducción ' + spd);
+      });
+
+      document.getElementById('btn-download-transcript').addEventListener('click', () => {
+        const text =
+          'CONECTA CAMPUS — UNIVERSIDAD VALLE CENTRAL\n' +
+          'Transcripción del video: Documentos y fechas clave (Beca 2026)\n\n' +
+          '[0:00 – 0:30] Bienvenido a Conecta Campus de la Universidad Valle Central. En este video te explicamos los documentos y fechas clave para completar tu solicitud de beca 2026.\n' +
+          '[0:31 – 1:10] Antes de empezar, ten listos dos documentos obligatorios en formato PDF, JPG o PNG (máximo 5 MB cada uno): tu constancia de matrícula vigente y el sustento de ingresos familiares.\n' +
+          '[1:11 – 1:45] Puedes elegir entre Beca Socioeconómica, Beca de Excelencia Académica o Beca Deportiva y Cultural. Tu formulario se guarda automáticamente.\n' +
+          '[1:46 – 2:15] Recuerda enviar tu solicitud antes del 15 de diciembre a las 11:59 p. m. Los resultados se publicarán el 22 de diciembre en tu correo institucional.\n';
+        downloadTextFile('transcripcion_beca_2026.txt', text);
+        announce('Transcripción descargada en formato de texto.');
+      });
+
+      function downloadTextFile(filename, content) {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      /* ======================================================================
+         PANTALLA 2: FORMULARIO, RADIO CARDS Y ADJUNTOS + DESHACER
+         ====================================================================== */
+      const inputNombre = document.getElementById('input-nombre');
+      const inputCorreo = document.getElementById('input-correo');
+      const inputTelefono = document.getElementById('input-telefono');
+      const radioInputs = document.querySelectorAll('input[name="tipoBeca"]');
+
+      function syncFormToDOM() {
+        inputNombre.value = state.nombre;
+        inputCorreo.value = state.correo;
+        inputTelefono.value = state.telefono;
+        radioInputs.forEach((r) => {
+          r.checked = r.value === state.tipoBeca;
+          r.closest('.radio-card').classList.toggle('is-selected', r.checked);
+        });
+        renderFileState('constancia');
+        renderFileState('ingresos');
+      }
+
+      inputNombre.addEventListener('input', () => {
+        state.nombre = inputNombre.value;
+        clearFieldError('nombre');
+        saveDraft(true);
+      });
+      inputCorreo.addEventListener('input', () => {
+        state.correo = inputCorreo.value;
+        clearFieldError('correo');
+        saveDraft(true);
+      });
+      inputTelefono.addEventListener('input', () => {
+        state.telefono = inputTelefono.value;
+        saveDraft(true);
+      });
+
+      radioInputs.forEach((r) => {
+        r.addEventListener('change', () => {
+          state.tipoBeca = r.value;
+          radioInputs.forEach((item) => {
+            item.closest('.radio-card').classList.toggle('is-selected', item.checked);
+          });
+          clearFieldError('beca');
+          saveDraft(true);
+          announce('Seleccionado: ' + r.value);
+        });
+      });
+
+      function clearFieldError(key) {
+        const errEl = document.getElementById('err-' + key);
+        if (errEl) {
+          errEl.hidden = true;
+          errEl.textContent = '';
+        }
+        if (key === 'nombre') inputNombre.removeAttribute('aria-invalid');
+        if (key === 'correo') inputCorreo.removeAttribute('aria-invalid');
+        if (key === 'constancia') document.getElementById('dropzone-constancia').classList.remove('has-error');
+        if (key === 'ingresos') document.getElementById('dropzone-ingresos').classList.remove('has-error');
+      }
+
+      function renderFileState(docKey) {
+        const fileObj = state.files[docKey];
+        const chip = document.getElementById('chip-' + docKey);
+        const chipText = document.getElementById('chip-' + docKey + '-text');
+        if (fileObj) {
+          chip.hidden = false;
+          chipText.textContent = '✓ ' + fileObj.name + ' (' + fileObj.size + ')';
+          document.getElementById('undo-' + docKey).hidden = true;
+          clearFieldError(docKey);
+        } else {
+          chip.hidden = true;
+        }
+      }
+
+      function attachFile(docKey, name, sizeStr) {
+        state.files[docKey] = { name: name, size: sizeStr };
+        state.deletedFiles[docKey] = null;
+        renderFileState(docKey);
+        saveDraft(true);
+        announce('Archivo ' + name + ' adjuntado correctamente.');
+      }
+
+      function removeFile(docKey) {
+        if (!state.files[docKey]) return;
+        const removed = state.files[docKey];
+        state.deletedFiles[docKey] = removed;
+        state.files[docKey] = null;
+        renderFileState(docKey);
+        const undoBar = document.getElementById('undo-' + docKey);
+        document.getElementById('undo-' + docKey + '-text').textContent = 'Se quitó «' + removed.name + '».';
+        undoBar.hidden = false;
+        saveDraft(true);
+        announce('Se quitó ' + removed.name + '. Puedes pulsar Deshacer para restaurarlo.');
+      }
+
+      function undoRemoveFile(docKey) {
+        if (!state.deletedFiles[docKey]) return;
+        const restored = state.deletedFiles[docKey];
+        state.files[docKey] = restored;
+        state.deletedFiles[docKey] = null;
+        renderFileState(docKey);
+        saveDraft(true);
+        announce('Archivo ' + restored.name + ' restaurado.');
+      }
+
+      function setupUploadControls(docKey, mockName, mockSize) {
+        const input = document.getElementById('file-' + docKey);
+        const btnPick = document.getElementById('btn-pick-' + docKey);
+        const btnMock = document.getElementById('btn-mock-' + docKey);
+        const btnDel = document.getElementById('btn-del-' + docKey);
+        const btnUndo = document.getElementById('btn-undo-' + docKey);
+        const dropzone = document.getElementById('dropzone-' + docKey);
+
+        btnPick.addEventListener('click', () => input.click());
+        input.addEventListener('change', () => {
+          const f = input.files && input.files[0];
+          if (!f) return;
+          const kb = Math.max(1, Math.round(f.size / 1024));
+          const sizeLabel = kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
+          attachFile(docKey, f.name, sizeLabel);
+          input.value = '';
+        });
+
+        btnMock.addEventListener('click', () => attachFile(docKey, mockName, mockSize));
+        btnDel.addEventListener('click', () => removeFile(docKey));
+        btnUndo.addEventListener('click', () => undoRemoveFile(docKey));
+
+        // Drag and drop opcional (E9: nunca único mecanismo)
+        ['dragenter', 'dragover'].forEach((ev) => {
+          dropzone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            dropzone.classList.add('drag-over');
+          });
+        });
+        ['dragleave', 'drop'].forEach((ev) => {
+          dropzone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('drag-over');
+          });
+        });
+        dropzone.addEventListener('drop', (e) => {
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) {
+            const kb = Math.max(1, Math.round(f.size / 1024));
+            const sizeLabel = kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
+            attachFile(docKey, f.name, sizeLabel);
+          }
+        });
+      }
+
+      setupUploadControls('constancia', 'constancia_matricula_2026.pdf', '1.2 MB');
+      setupUploadControls('ingresos', 'sustento_ingresos_2026.pdf', '940 KB');
+
+      document.getElementById('btn-go-to-3').addEventListener('click', () => {
+        state.submitted = false;
+        document.getElementById('form-error-banner').hidden = true;
+        goToScreen(3);
+      });
+
+      /* ======================================================================
+         PANTALLA 3: REVISIÓN, VALIDACIÓN ACCESIBLE (E10) Y CONFIRMACIÓN (E11)
+         ====================================================================== */
+      function renderReviewSummary() {
+        document.getElementById('rev-nombre').textContent = state.nombre.trim() || 'Pendiente (Obligatorio)';
+        document.getElementById('rev-correo').textContent = state.correo.trim() || 'Pendiente (Obligatorio)';
+        document.getElementById('rev-telefono').textContent = state.telefono.trim() || 'No indicado';
+        document.getElementById('rev-beca').textContent = state.tipoBeca || 'Pendiente (Obligatorio)';
+
+        const revConst = document.getElementById('rev-constancia');
+        if (state.files.constancia) {
+          revConst.className = 'badge-ok';
+          revConst.textContent = '✓ ' + state.files.constancia.name;
+        } else {
+          revConst.className = 'badge-missing';
+          revConst.textContent = '⚠ Pendiente (Obligatorio)';
+        }
+
+        const revIng = document.getElementById('rev-ingresos');
+        if (state.files.ingresos) {
+          revIng.className = 'badge-ok';
+          revIng.textContent = '✓ ' + state.files.ingresos.name;
+        } else {
+          revIng.className = 'badge-missing';
+          revIng.textContent = '⚠ Pendiente (Obligatorio)';
+        }
+      }
+
+      document.querySelectorAll('[data-edit-focus]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-edit-focus');
+          goToScreen(2, targetId);
+        });
+      });
+
+      document.getElementById('btn-submit-final').addEventListener('click', () => {
+        const errors = [];
+
+        if (!state.nombre.trim()) {
+          errors.push({
+            text: 'Falta ingresar tu «Nombre completo» obligatorio.',
+            jumpId: 'input-nombre',
+            jumpLabel: 'Ir al campo Nombre completo →'
+          });
+        }
+        if (!state.correo.trim() || !state.correo.includes('@')) {
+          errors.push({
+            text: 'Ingresa un «Correo institucional» válido (ejemplo: usuario@vallecentral.edu.pe).',
+            jumpId: 'input-correo',
+            jumpLabel: 'Ir al campo Correo institucional →'
+          });
+        }
+        if (!state.tipoBeca) {
+          errors.push({
+            text: 'Selecciona un «Tipo de beca» obligatorio.',
+            jumpId: 'beca-socio',
+            jumpLabel: 'Ir a Tipo de beca →'
+          });
+        }
+        if (!state.files.constancia) {
+          errors.push({
+            text: 'Falta adjuntar el documento obligatorio «Constancia de matrícula vigente». Pulsa «Seleccionar archivo» en ese campo para subirlo.',
+            jumpId: 'btn-pick-constancia',
+            jumpLabel: 'Ir al campo Constancia de matrícula →'
+          });
+        }
+        if (!state.files.ingresos) {
+          errors.push({
+            text: 'Falta adjuntar el documento obligatorio «Sustento de ingresos familiares». Para continuar, pulsa el botón «Seleccionar archivo» en el campo de Sustento de ingresos, elige un archivo en formato PDF, JPG o PNG (máx. 5 MB) y vuelve a pulsar «Enviar solicitud».',
+            jumpId: 'btn-pick-ingresos',
+            jumpLabel: 'Ir directamente al campo para adjuntarlo →'
+          });
+        }
+
+        const banner = document.getElementById('review-error-banner');
+        const list = document.getElementById('review-error-list');
+        list.innerHTML = '';
+
+        if (errors.length > 0) {
+          errors.forEach((err) => {
+            const li = document.createElement('li');
+            const p = document.createElement('span');
+            p.textContent = err.text + ' ';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'error-jump-btn';
+            btn.textContent = err.jumpLabel;
+            btn.addEventListener('click', () => goToScreen(2, err.jumpId));
+            li.appendChild(p);
+            li.appendChild(btn);
+            list.appendChild(li);
+          });
+          banner.hidden = false;
+          banner.focus();
+          announce('Hay ' + errors.length + ' problema pendiente antes de enviar tu solicitud.');
+          return;
+        }
+
+        // Éxito (E11): actualizar título, anunciar en live region y mover foco al H1 de confirmación
+        banner.hidden = true;
+        state.submitted = true;
+        document.getElementById('review-state').hidden = true;
+        document.getElementById('confirm-state').hidden = false;
+
+        const nowStr = new Date().toLocaleString('es-PE', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        const confirmMsg =
+          'Tu solicitud de ' + state.tipoBeca + ' fue registrada correctamente el ' + nowStr +
+          '. Tu código de seguimiento es BC-2026-04821. Hemos enviado una copia de este comprobante a tu correo institucional (' +
+          state.correo.trim() + ') y puedes descargarla ahora en formato de texto accesible.';
+
+        document.getElementById('confirm-message-text').textContent = confirmMsg;
+        document.title = 'Confirmación — Solicitud registrada | Conecta Campus';
+        announce('Solicitud registrada con éxito. Código de seguimiento BC-2026-04821.');
+
+        const h1Confirm = document.getElementById('h1-confirm');
+        window.setTimeout(() => h1Confirm.focus(), 60);
+      });
+
+      document.getElementById('btn-download-receipt').addEventListener('click', () => {
+        const txt =
+          'COMPROBANTE DE SOLICITUD DE BECA 2026\n' +
+          'Conecta Campus — Universidad Valle Central\n' +
+          '----------------------------------------\n' +
+          'Código de seguimiento: BC-2026-04821\n' +
+          'Estudiante: ' + state.nombre + '\n' +
+          'Correo institucional: ' + state.correo + '\n' +
+          'Tipo de beca: ' + state.tipoBeca + '\n' +
+          'Documentos: ' + (state.files.constancia ? state.files.constancia.name : '') + ', ' + (state.files.ingresos ? state.files.ingresos.name : '') + '\n' +
+          'Estado: Registrada con éxito\n';
+        downloadTextFile('comprobante_BC-2026-04821.txt', txt);
+        announce('Comprobante descargado.');
+      });
+
+      document.getElementById('btn-speak-confirm').addEventListener('click', () => {
+        const msg = document.getElementById('confirm-message-text').textContent;
+        speakText('Solicitud registrada con éxito. ' + msg);
+      });
+
+      document.getElementById('btn-reset-home').addEventListener('click', () => {
+        state.submitted = false;
+        goToScreen(1);
+      });
+
+      /* ======================================================================
+         MICRÓFONO INMERSIVO (Web Speech API + Fallback Simulado + Síntesis)
+         ====================================================================== */
+      const voiceModule = document.getElementById('voice-module');
+      const voiceStatusPill = document.getElementById('voice-status-pill');
+      const btnToggleVoice = document.getElementById('btn-toggle-voice');
+      const btnReadScreen = document.getElementById('btn-read-screen');
+      const voiceFeedbackStrip = document.getElementById('voice-feedback-strip');
+      const voiceTranscriptText = document.getElementById('voice-transcript-text');
+
+      const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+
+      if (SpeechRecognitionAPI) {
+        recognition = new SpeechRecognitionAPI();
+        recognition.lang = 'es-PE';
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript.trim();
+          handleVoiceInput(transcript);
+        };
+        recognition.onerror = () => {
+          voiceTranscriptText.textContent = 'No se detectó micrófono físico o permiso denegado. Usa los botones de comando rápido o completa con teclado.';
+          stopVoiceListening(true);
+        };
+        recognition.onend = () => {
+          if (state.isListening) stopVoiceListening(true);
+        };
+      }
+
+      function startVoiceListening(targetInputId) {
+        state.dictationTargetId = targetInputId || null;
+        state.isListening = true;
+        voiceModule.classList.add('is-listening');
+        voiceStatusPill.classList.add('active');
+        voiceStatusPill.textContent = '● Escuchando...';
+        btnToggleVoice.setAttribute('aria-pressed', 'true');
+        btnToggleVoice.innerHTML = '<span aria-hidden="true">⏹</span> Detener voz';
+        voiceFeedbackStrip.hidden = false;
+
+        if (targetInputId) {
+          voiceTranscriptText.textContent = 'Dictando en el campo seleccionado… Habla ahora o pulsa un comando.';
+        } else {
+          voiceTranscriptText.textContent = 'Escuchando comandos («Iniciar solicitud», «Beca Socioeconómica», «Zoom 200%»)…';
+        }
+
+        announce('Micrófono inmersivo activado.');
+
+        if (recognition) {
+          try {
+            recognition.start();
+          } catch (e) {
+            // Ya iniciado
+          }
+        } else {
+          voiceTranscriptText.textContent = 'Modo demostración de voz activo (este navegador no expone micrófono nativo). Pulsa cualquier comando simulado abajo:';
+        }
+      }
+
+      function stopVoiceListening(keepStripVisible) {
+        state.isListening = false;
+        state.dictationTargetId = null;
+        voiceModule.classList.remove('is-listening');
+        voiceStatusPill.classList.remove('active');
+        voiceStatusPill.textContent = 'Inactivo';
+        btnToggleVoice.setAttribute('aria-pressed', 'false');
+        btnToggleVoice.innerHTML = '<span aria-hidden="true">🎙️</span> Activar voz';
+        if (!keepStripVisible) voiceFeedbackStrip.hidden = true;
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+      }
+
+      function handleVoiceInput(rawText) {
+        const lower = rawText.toLowerCase();
+        voiceTranscriptText.textContent = 'Reconocido: «' + rawText + '»';
+
+        // Si hay dictado dirigido a un campo específico
+        if (state.dictationTargetId) {
+          const el = document.getElementById(state.dictationTargetId);
+          if (el) {
+            el.value = rawText;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.focus();
+            announce('Texto dictado ingresado: ' + rawText);
+          }
+          stopVoiceListening(true);
+          return;
+        }
+
+        // Comandos globales de navegación y accesibilidad
+        if (lower.includes('iniciar solicitud') || lower.includes('siguiente')) {
+          goToScreen(state.currentScreen < 3 ? state.currentScreen + 1 : 3);
+        } else if (lower.includes('volver')) {
+          goToScreen(state.currentScreen > 1 ? state.currentScreen - 1 : 1);
+        } else if (lower.includes('socioeconómica') || lower.includes('socioeconomica')) {
+          goToScreen(2);
+          document.getElementById('beca-socio').click();
+        } else if (lower.includes('excelencia')) {
+          goToScreen(2);
+          document.getElementById('beca-excelencia').click();
+        } else if (lower.includes('deportiva')) {
+          goToScreen(2);
+          document.getElementById('beca-deportiva').click();
+        } else if (lower.includes('zoom doscientos') || lower.includes('zoom 200')) {
+          applyZoom(3, true);
+        } else if (lower.includes('zoom cien') || lower.includes('zoom 100')) {
+          applyZoom(0, true);
+        } else if (lower.includes('ayuda')) {
+          openModal('modal-help-backdrop', 'btn-close-help', btnToggleVoice);
+        } else if (lower.includes('enviar solicitud')) {
+          goToScreen(3);
+          document.getElementById('btn-submit-final').click();
+        } else {
+          announce('Comando escuchado: ' + rawText);
+        }
+
+        stopVoiceListening(true);
+      }
+
+      btnToggleVoice.addEventListener('click', () => {
+        if (state.isListening) {
+          stopVoiceListening(false);
+          announce('Micrófono inmersivo detenido.');
+        } else {
+          startVoiceListening(null);
+        }
+      });
+
+      document.querySelectorAll('.sim-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const cmd = pill.getAttribute('data-sim-cmd');
+          handleVoiceInput(cmd);
+        });
+      });
+
+      // Botones contextuales "Dictar" en Pantalla 2
+      document.querySelectorAll('.btn-dictate-field').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          if (recognition) {
+            startVoiceListening(targetId);
+          } else {
+            // Simulación amigable si no hay Web Speech API
+            const samples = {
+              'input-nombre': 'Andrea Quispe Ramos',
+              'input-correo': 'a.quispe@vallecentral.edu.pe',
+              'input-telefono': '987654321'
+            };
+            const el = document.getElementById(targetId);
+            if (el) {
+              el.value = samples[targetId] || '';
+              el.dispatchEvent(new Event('input', { bubbles: true }));
+              el.focus();
+              voiceFeedbackStrip.hidden = false;
+              voiceTranscriptText.textContent = 'Dictado simulado ingresado: «' + el.value + '»';
+              announce('Dictado ingresado en el campo: ' + el.value);
+            }
+          }
+        });
+      });
+
+      // Síntesis de voz: Leer pantalla
+      function speakText(text) {
+        if (!('speechSynthesis' in window)) {
+          announce('La lectura en voz alta no está disponible en este navegador.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'es-PE';
+        utter.onstart = () => {
+          state.isSpeaking = true;
+          btnReadScreen.setAttribute('aria-pressed', 'true');
+          btnReadScreen.innerHTML = '<span aria-hidden="true">⏸</span> Detener lectura';
+        };
+        utter.onend = utter.onerror = () => {
+          state.isSpeaking = false;
+          btnReadScreen.setAttribute('aria-pressed', 'false');
+          btnReadScreen.innerHTML = '<span aria-hidden="true">🔊</span> Leer pantalla';
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      btnReadScreen.addEventListener('click', () => {
+        if (state.isSpeaking) {
+          window.speechSynthesis.cancel();
+          state.isSpeaking = false;
+          btnReadScreen.setAttribute('aria-pressed', 'false');
+          btnReadScreen.innerHTML = '<span aria-hidden="true">🔊</span> Leer pantalla';
+          return;
+        }
+        const activeScreen = screens[state.currentScreen];
+        const heading = activeScreen.querySelector('h1:not([hidden])');
+        const textToRead = (heading ? heading.textContent + '. ' : '') +
+          'Usa Tab para recorrer los controles o activa el zoom de texto hasta 200 por ciento en la barra superior.';
+        speakText(textToRead);
+      });
+
+      /* ======================================================================
+         MODALES ACCESIBLES (Focus Trap, Esc, Restauración de Foco)
+         ====================================================================== */
+      let activeModalBackdrop = null;
+
+      function getFocusable(container) {
+        return Array.from(container.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter((el) => !el.hidden && el.offsetParent !== null);
+      }
+
+      function openModal(backdropId, initialFocusId, triggerEl) {
+        state.lastFocusedBeforeModal = triggerEl || document.activeElement;
+        const backdrop = document.getElementById(backdropId);
+        backdrop.hidden = false;
+        activeModalBackdrop = backdrop;
+        const focusEl = document.getElementById(initialFocusId);
+        if (focusEl) window.setTimeout(() => focusEl.focus(), 40);
+      }
+
+      function closeModal() {
+        if (!activeModalBackdrop) return;
+        activeModalBackdrop.hidden = true;
+        activeModalBackdrop = null;
+        stopSessionCountdown();
+        if (state.lastFocusedBeforeModal) {
+          state.lastFocusedBeforeModal.focus();
+        }
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (!activeModalBackdrop) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeModal();
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = getFocusable(activeModalBackdrop);
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      // Modal Ayuda
+      document.getElementById('btn-open-help').addEventListener('click', (e) => {
+        openModal('modal-help-backdrop', 'btn-close-help', e.currentTarget);
+      });
+      document.getElementById('btn-close-help').addEventListener('click', closeModal);
+
+      document.getElementById('btn-clear-draft').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state.nombre = '';
+        state.correo = '';
+        state.telefono = '';
+        state.tipoBeca = '';
+        state.files.constancia = null;
+        state.files.ingresos = null;
+        syncFormToDOM();
+        closeModal();
+        showToast('Borrador borrado correctamente.');
+      });
+
+      // Modal Sesión (E12)
+      let sessionModalInterval = null;
+
+      function startSessionModal(triggerEl) {
+        state.modalCountdownSeconds = 120;
+        const label = document.getElementById('session-modal-countdown');
+        label.textContent = 'Tiempo restante: 02:00';
+        openModal('modal-session-backdrop', 'btn-extend-session', triggerEl);
+        announce('Aviso: tu sesión está por vencer en 2 minutos. Tu borrador está guardado.');
+
+        stopSessionCountdown();
+        sessionModalInterval = setInterval(() => {
+          state.modalCountdownSeconds = Math.max(0, state.modalCountdownSeconds - 1);
+          label.textContent = 'Tiempo restante: ' + formatMMSS(state.modalCountdownSeconds);
+        }, 1000);
+      }
+
+      function stopSessionCountdown() {
+        if (sessionModalInterval) {
+          clearInterval(sessionModalInterval);
+          sessionModalInterval = null;
+        }
+      }
+
+      document.getElementById('btn-test-session').addEventListener('click', (e) => {
+        startSessionModal(e.currentTarget);
+      });
+      document.getElementById('btn-sim-session-from-help').addEventListener('click', () => {
+        closeModal();
+        startSessionModal(document.getElementById('btn-open-help'));
+      });
+
+      document.getElementById('btn-extend-session').addEventListener('click', () => {
+        state.sessionSeconds = 1800;
+        document.getElementById('session-timer-display').textContent = 'Sesión activa: 30:00';
+        closeModal();
+        showToast('Sesión extendida por 30 minutos más. Puedes continuar sin interrupciones.');
+      });
+
+      document.getElementById('btn-save-and-exit').addEventListener('click', () => {
+        saveDraft(true);
+        closeModal();
+        goToScreen(1);
+        showToast('Tu borrador se guardó correctamente. Puedes retomarlo cuando desees.');
+      });
+
+      function showToast(msg) {
+        const toast = document.getElementById('global-toast');
+        toast.textContent = msg;
+        toast.hidden = false;
+        announce(msg);
+        window.setTimeout(() => {
+          toast.hidden = true;
+        }, 5500);
+      }
+
+      // Temporizador discreto de sesión de 30 minutos
+      setInterval(() => {
+        if (state.sessionSeconds > 0) {
+          state.sessionSeconds -= 1;
+          const el = document.getElementById('session-timer-display');
+          if (el) el.textContent = 'Sesión activa: ' + formatMMSS(state.sessionSeconds);
+          if (state.sessionSeconds === 120 && !activeModalBackdrop) {
+            startSessionModal(document.activeElement);
+          }
+        }
+      }, 1000);
+
+      /* ======================================================================
+         INICIALIZACIÓN
+         ====================================================================== */
+      loadDraft();
+      applyZoom(state.zoomIdx, false);
+      syncFormToDOM();
+      updateVideoUI();
+    })();
+  </script>
+</body>
+</html>
